@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ChickenAct AI | Intelligent Behavior Analysis</title>
+
+<style>
+:root {
+    --bg: #080d18;
+    --surface: #101827;
+    --surface2: #151f31;
+    --surface3: #1a2940;
+    --border: #29384f;
+    --text: #f1f5fb;
+    --muted: #9baac0;
+    --accent: #70e0bd;
+    --accent2: #42bfa0;
+    --blue: #8bb7ff;
+    --orange: #ffc77d;
+    --red: #ff8d9d;
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 0%, #172b4b 0%, transparent 42%),
+        radial-gradient(ellipse at 90% 10%, #122a35 0%, transparent 35%),
+        var(--bg);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.app {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: 32px 34px 44px;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+    color: #07151a;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    font-weight: 900;
+    font-size: 21px;
+    letter-spacing: -1px;
+    box-shadow: 0 8px 30px #70e0bd20;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 2px 0 0;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.header-description {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: #101827;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.dot.ready {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px #70e0bd18;
+}
+
+/* Hero */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.hero h2 {
+    margin: 0 0 7px;
+    font-size: clamp(23px, 2.5vw, 32px);
+    letter-spacing: -.7px;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-tag {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    border: 1px solid #315849;
+    border-radius: 10px;
+    background: #143029;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+/* Summary strip */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 19px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #131e30, #101827);
+}
+
+.summary-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #1b3042;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.summary-value {
+    margin-top: 2px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Main layout */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.panel {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #131e30, #0f1726);
+    box-shadow: 0 18px 45px #00000012;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    margin-bottom: 7px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.panel h3 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -.4px;
+}
+
+.panel-description {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Upload */
+
+.dropzone {
+    display: block;
+    padding: 35px 24px;
+    border: 1px dashed #435a78;
+    border-radius: 15px;
+    background: #0c1422;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.dropzone:hover,
+.dropzone.drag {
+    border-color: var(--accent);
+    background: #132438;
+}
+
+.upload-symbol {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 16px;
+    background: #1b3042;
+    color: var(--accent);
+    font-size: 25px;
+}
+
+.dropzone strong {
+    display: block;
+    font-size: 16px;
+}
+
+.dropzone small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dropzone input {
+    width: 100%;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fileline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+video {
+    width: 100%;
+    max-height: 360px;
+    margin-top: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #05080e;
+    object-fit: contain;
+}
+
+
+/* User-friendly video preview and playback controls */
+.video-stage{display:none;margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:15px;background:#080f1b}
+.video-stage.show{display:block}
+.video-stage video{display:block;width:100%;max-height:390px;aspect-ratio:16/9;margin:0;border:0;border-radius:9px;background:#02050a;object-fit:contain}
+.player-toolbar{display:grid;grid-template-columns:auto auto minmax(80px,1fr) auto auto;align-items:center;gap:10px;margin-top:12px}
+.player-control{min-width:38px;min-height:36px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface3);color:var(--text);font-size:12px;font-weight:700}
+.player-control:hover{border-color:var(--accent)}
+.player-control.play{min-width:76px;color:var(--accent)}
+.player-time{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.player-range{width:100%;accent-color:var(--accent);cursor:pointer}
+.player-options{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.player-option{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.player-option select{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text)}
+.player-option input[type=range]{width:90px;accent-color:var(--accent)}
+.preview-caption{margin:0 0 9px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+@media(max-width:600px){.player-toolbar{grid-template-columns:auto auto minmax(50px,1fr) auto}.player-toolbar .skip-forward{display:none}.player-option input[type=range]{width:70px}}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 18px;
+}
+
+.btn {
+    min-height: 46px;
+    padding: 11px 19px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface3);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform .15s, filter .15s;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.btn.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #07151a;
+}
+
+.btn.secondary {
+    background: transparent;
+}
+
+.alert {
+    display: none;
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 11px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.alert.show {
+    display: block;
+}
+
+.alert.info {
+    border: 1px solid #34496c;
+    background: #1b2b49;
+    color: #c5d5ff;
+}
+
+.alert.error {
+    border: 1px solid #703248;
+    background: #451f30;
+    color: #ffc0c8;
+}
+
+.alert.success {
+    border: 1px solid #315849;
+    background: #16352f;
+    color: var(--accent);
+}
+
+.note {
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Results */
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 13px;
+}
+
+.metric {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #0c1422;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.metric-value {
+    margin-top: 9px;
+    font-size: clamp(23px, 2.5vw, 34px);
+    font-weight: 850;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.metric-value.prediction {
+    color: var(--accent);
+}
+
+.metric-caption {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.result-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.result-meta strong {
+    color: var(--text);
+}
+
+.badge {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border: 1px solid #315849;
+    border-radius: 99px;
+    background: #16352f;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.empty {
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+    padding: 22px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-symbol {
+    margin-bottom: 10px;
+    color: #627590;
+    font-size: 32px;
+}
+
+.empty strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.empty p {
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+
+/* Prediction bars */
+
+.bars {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.bar-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.bar-label {
+    overflow-wrap: anywhere;
+}
+
+.bar-score {
+    flex-shrink: 0;
+    color: var(--text);
+    font-weight: 800;
+}
+
+.track {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #26334a;
+}
+
+.fill {
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    transition: width .8s ease;
+}
+
+/* Chart */
+
+.chart-wrap {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.chart-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.chart {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(8px, 1.5vw, 17px);
+    height: 180px;
+    padding: 12px 4px 0;
+}
+
+.chart-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 100%;
+}
+
+.chart-percent {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.chart-bar {
+    width: min(100%, 52px);
+    min-height: 3px;
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg, var(--accent), #4c9bba);
+    transition: height .7s ease;
+}
+
+.chart-label {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Classes */
+
+.class-section {
+    margin-top: 22px;
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.class-item {
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0c1422;
+    color: #c4d1e7;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.class-item::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer strong {
+    color: var(--text);
+}
+
+.spin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 7px;
+    border: 2px solid #07151a55;
+    border-top-color: #07151a;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: -2px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .app {
+        padding: 25px 22px 35px;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .class-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 20px 13px 28px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 25px;
+    }
+
+    .hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .summary {
+        gap: 9px;
+    }
+
+    .summary-card {
+        padding: 13px;
+    }
+
+    .summary-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .summary-value {
+        font-size: 17px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dropzone {
+        padding: 26px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">CA</div>
+        <div>
+            <div class="eyebrow">ChickenVerse · Computer Vision</div>
+            <h1>ChickenAct AI</h1>
+            <p class="header-description">
+                Intelligent poultry behavior recognition
+            </p>
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking model…</span>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">Research prototype / Behavior analytics</div>
+        <h2>Understand chicken behavior through AI.</h2>
+        <p>
+            Analyze a video using a V-JEPA 2 feature extractor and a trained
+            classification head. Explore the predicted behavior, score
+            distribution, and alternative model outputs.
+        </p>
+    </div>
+
+    <div class="hero-tag">V-JEPA 2 · VIDEO AI</div>
+</section>
+
+<section class="summary">
+    <div class="summary-card">
+        <div class="summary-icon">◈</div>
+        <div>
+            <div class="summary-label">Behavior classes</div>
+            <div class="summary-value">15</div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon">▣</div>
+        <div>
+            <div class="summary-label">Input modality</div>
+            <div class="summary-value">Video</div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon">⌁</div>
+        <div>
+            <div class="summary-label">Feature extractor</div>
+            <div class="summary-value">V-JEPA 2</div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon">◎</div>
+        <div>
+            <div class="summary-label">Inference device</div>
+            <div class="summary-value" id="summaryDevice">—</div>
+        </div>
+    </div>
+</section>
+
+<div class="main-grid">
+
+    <!-- VIDEO INPUT -->
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <div class="section-number">01 / INPUT VIDEO</div>
+                <h3>Analyze a chicken video</h3>
+                <p class="panel-description">
+                    Upload a clip to begin behavior recognition.
+                </p>
+            </div>
+        </div>
+
+        <label class="dropzone" id="drop">
+            <div class="upload-symbol">↑</div>
+            <strong>Drop a video here or browse</strong>
+            <small>
+                MP4, AVI, MOV, WebM or MKV · Maximum 500 MB
+            </small>
+
+            <input
+                id="videoFile"
+                type="file"
+                accept="video/*,.mp4,.avi,.mov,.webm,.mkv,.mpeg,.mpg"
+                aria-label="Choose chicken video"
+            >
+        </label>
+
+        <div class="fileline">
+            <span id="fileName">No video selected</span>
+            <span id="fileSize"></span>
+        </div>
+
+        <div class="video-stage" id="videoStage">
+            <p class="preview-caption">Video preview · Review your clip before analysis</p>
+            <video id="preview" playsinline preload="metadata"></video>
+            <div class="player-toolbar" aria-label="Video playback controls">
+                <button class="player-control play" id="playPause" type="button">▶ Play</button>
+                <button class="player-control" id="skipBack" type="button" title="Back 10 seconds">−10s</button>
+                <input class="player-range" id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Video timeline">
+                <button class="player-control skip-forward" id="skipForward" type="button" title="Forward 10 seconds">+10s</button>
+                <button class="player-control" id="fullscreen" type="button" title="Fullscreen">⛶</button>
+            </div>
+            <div class="player-time"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+            <div class="player-options">
+                <label class="player-option">Speed
+                    <select id="playbackSpeed" aria-label="Playback speed">
+                        <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+                        <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option><option value="2">2×</option>
+                    </select>
+                </label>
+                <label class="player-option">Volume
+                    <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+                </label>
+                <button class="player-control" id="muteToggle" type="button">Mute</button>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button class="btn primary" id="analyze" disabled>
+                Analyze behavior ↗
+            </button>
+
+            <button class="btn secondary" id="clear">
+                Clear
+            </button>
+        </div>
+
+        <div class="alert info" id="message" role="status" aria-live="polite"></div>
+
+        <p class="note">
+            Video analysis runs locally through the Python backend and the
+            saved classifier. The first inference may take a few seconds
+            while the model extracts video features.
+        </p>
+    </section>
+
+    <!-- RESULTS -->
+
+    <div class="results">
+
+        <section class="panel">
+            <div class="section-number">02 / DETECTION RESULT</div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label">PREDICTED BEHAVIOR</div>
+                    <div class="metric-value prediction" id="prediction">—</div>
+                    <div class="metric-caption">
+                        Highest-scoring class selected by the model
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">TOP SCORE</div>
+                    <div class="metric-value" id="topScore">—</div>
+                    <div class="metric-caption">
+                        Softmax score · not calibrated confidence
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-meta">
+                <span>File: <strong id="resultFile">—</strong></span>
+                <span>Inference: <strong id="deviceLabel">—</strong></span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-number">03 / SCORE ANALYSIS</div>
+                    <h3>Prediction breakdown</h3>
+                    <p class="panel-description">
+                        Compare the highest-scoring behavior classes.
+                    </p>
+                </div>
+
+                <span class="badge" id="resultBadge">Awaiting video</span>
+            </div>
+
+            <div id="empty" class="empty">
+                <div>
+                    <div class="empty-symbol">▥</div>
+                    <strong>No analysis yet</strong>
+                    <p>Choose a video and click Analyze behavior.</p>
+                </div>
+            </div>
+
+            <div id="barList" class="bars" hidden></div>
+
+            <div class="chart-wrap">
+                <div class="chart-title">Top prediction scores (%)</div>
+
+                <div class="chart" id="chart">
+                    <div class="empty" style="width:100%;min-height:100px;border:0">
+                        Chart appears after analysis
+                    </div>
+                </div>
+            </div>
+
+            <p class="note" id="scoreNote">
+                Scores are model outputs and should not be treated as
+                calibrated probabilities.
+            </p>
+        </section>
+    </div>
+</div>
+
+<!-- MODEL LABELS -->
+
+<section class="panel class-section">
+    <div class="panel-heading">
+        <div>
+            <div class="section-number">04 / MODEL LABELS</div>
+            <h3>Supported behavior classes</h3>
+            <p class="panel-description">
+                The classifier selects from these 15 trained behavior labels.
+            </p>
+        </div>
+
+        <span class="badge">15 CLASSES</span>
+    </div>
+
+    <div class="class-grid" id="classes"></div>
+</section>
+
+<footer class="footer">
+    <span>
+        ChickenAct AI · V-JEPA 2 feature extractor + trained classification head
+    </span>
+    <span>
+        Research prototype · <strong>Test accuracy: 88.97%</strong>
+    </span>
+</footer>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const classNames = [
+    "body_shaking",
+    "drinking",
+    "dust_bathing",
+    "feeding",
+    "head_scratching",
+    "litter_pecking",
+    "litter_scratching",
+    "pooping",
+    "preening",
+    "resting",
+    "running",
+    "standing",
+    "stretching",
+    "walking",
+    "wing_flapping"
+];
+
+classNames.forEach(name => {
+    const el = document.createElement("div");
+    el.className = "class-item";
+    el.textContent = name;
+    $("classes").appendChild(el);
+});
+
+let selectedFile = null;
+let previewUrl = null;
+let busy = false;
+
+function setMessage(text, type = "info") {
+    const el = $("message");
+    el.textContent = text;
+    el.className = "alert show " + type;
+}
+
+function clearMessage() {
+    $("message").className = "alert";
+}
+
+function setFile(file) {
+    if (!file) return;
+
+    const supported =
+        /\.(mp4|avi|mov|webm|mkv|mpeg|mpg)$/i.test(file.name);
+
+    if (!file.type.startsWith("video/") && !supported) {
+        setMessage("Please select a supported video file.", "error");
+        return;
+    }
+
+    if (file.size > 500 * 1024 * 1024) {
+        setMessage("The selected video exceeds the 500 MB upload limit.", "error");
+        return;
+    }
+
+    selectedFile = file;
+
+    $("videoFile").value = "";
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = URL.createObjectURL(file);
+
+    $("preview").pause();
+    $("preview").src = previewUrl;
+    $("preview").load();
+    $("videoStage").classList.add("show");
+    $("playPause").textContent = "▶ Play";
+    $("seekBar").value = 0;
+    $("playbackSpeed").value = "1";
+    $("preview").playbackRate = 1;
+    $("volumeControl").value = 1;
+    $("preview").volume = 1;
+    $("preview").muted = false;
+    $("muteToggle").textContent = "Mute";
+    syncPlayer();
+
+    $("fileName").textContent = file.name;
+    $("fileSize").textContent =
+        (file.size / 1048576).toFixed(1) + " MB";
+
+    $("analyze").disabled = false;
+
+    clearMessage();
+    setMessage("Video selected. Ready to analyze.", "success");
+
+    resetResults();
+}
+
+
+// Video player controls: play/pause, timeline, skip, speed, volume and fullscreen.
+const player = $("preview");
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+    return minutes + ":" + String(remaining).padStart(2, "0");
+}
+
+function syncPlayer() {
+    const duration = player.duration || 0;
+    $("currentTime").textContent = formatTime(player.currentTime);
+    $("duration").textContent = formatTime(duration);
+    $("seekBar").value = duration ? (player.currentTime / duration) * 1000 : 0;
+}
+
+$("playPause").addEventListener("click", async () => {
+    if (player.paused) {
+        try { await player.play(); }
+        catch (error) { setMessage("Your browser could not play this video format.", "error"); }
+    } else {
+        player.pause();
+    }
+});
+player.addEventListener("play", () => $("playPause").textContent = "Ⅱ Pause");
+player.addEventListener("pause", () => $("playPause").textContent = "▶ Play");
+player.addEventListener("timeupdate", syncPlayer);
+player.addEventListener("loadedmetadata", syncPlayer);
+player.addEventListener("durationchange", syncPlayer);
+
+$("seekBar").addEventListener("input", event => {
+    if (player.duration) player.currentTime = Number(event.target.value) / 1000 * player.duration;
+});
+$("skipBack").addEventListener("click", () => {
+    player.currentTime = Math.max(0, player.currentTime - 10);
+});
+$("skipForward").addEventListener("click", () => {
+    player.currentTime = Math.min(player.duration || 0, player.currentTime + 10);
+});
+$("playbackSpeed").addEventListener("change", event => {
+    player.playbackRate = Number(event.target.value);
+});
+$("volumeControl").addEventListener("input", event => {
+    player.volume = Number(event.target.value);
+    player.muted = player.volume === 0;
+    $("muteToggle").textContent = player.muted ? "Unmute" : "Mute";
+});
+$("muteToggle").addEventListener("click", () => {
+    player.muted = !player.muted;
+    $("muteToggle").textContent = player.muted ? "Unmute" : "Mute";
+});
+$("fullscreen").addEventListener("click", async () => {
+    try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if ($("videoStage").requestFullscreen) await $("videoStage").requestFullscreen();
+        else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
+    } catch (error) {
+        setMessage("Fullscreen is not available in this browser.", "error");
+    }
+});
+
+$("videoFile").addEventListener("change", event => {
+    setFile(event.target.files[0]);
+});
+
+const drop = $("drop");
+
+drop.addEventListener("dragover", event => {
+    event.preventDefault();
+    drop.classList.add("drag");
+});
+
+drop.addEventListener("dragleave", () => {
+    drop.classList.remove("drag");
+});
+
+drop.addEventListener("drop", event => {
+    event.preventDefault();
+    drop.classList.remove("drag");
+
+    if (event.dataTransfer.files[0]) {
+        setFile(event.dataTransfer.files[0]);
+    }
+});
+
+function resetResults() {
+    $("prediction").textContent = "—";
+    $("topScore").textContent = "—";
+    $("resultFile").textContent = "—";
+    $("deviceLabel").textContent = "—";
+
+    $("resultBadge").textContent = "Awaiting video";
+
+    $("empty").hidden = false;
+
+    $("barList").hidden = true;
+    $("barList").innerHTML = "";
+
+    $("chart").innerHTML =
+        '<div class="empty" style="width:100%;min-height:100px;border:0">' +
+        'Chart appears after analysis</div>';
+
+    $("scoreNote").textContent =
+        "Scores are model outputs and should not be treated as calibrated probabilities.";
+}
+
+$("clear").addEventListener("click", () => {
+    selectedFile = null;
+
+    $("videoFile").value = "";
+    $("fileName").textContent = "No video selected";
+    $("fileSize").textContent = "";
+
+    $("preview").pause();
+    $("preview").removeAttribute("src");
+    $("preview").load();
+    $("videoStage").classList.remove("show");
+    $("playPause").textContent = "▶ Play";
+    $("seekBar").value = 0;
+    $("currentTime").textContent = "0:00";
+    $("duration").textContent = "0:00";
+
+    $("analyze").disabled = true;
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = null;
+
+    clearMessage();
+    resetResults();
+});
+
+function renderResults(data) {
+    $("prediction").textContent = data.prediction;
+
+    $("topScore").textContent =
+        Number(data.score).toFixed(2) + "%";
+
+    $("resultFile").textContent =
+        data.filename || selectedFile.name;
+
+    $("deviceLabel").textContent =
+        (data.device || "unknown").toUpperCase();
+
+    $("resultBadge").textContent = "Analysis complete";
+
+    $("empty").hidden = true;
+    $("barList").hidden = false;
+
+    $("barList").innerHTML = "";
+    $("chart").innerHTML = "";
+
+    const colors = [
+        "var(--accent)",
+        "var(--blue)",
+        "var(--orange)"
+    ];
+
+    data.results.forEach((result, index) => {
+        const score = Math.max(
+            0,
+            Math.min(100, Number(result.score))
+        );
+
+        // Score bar
+        const row = document.createElement("div");
+
+        const head = document.createElement("div");
+        head.className = "bar-head";
+
+        const label = document.createElement("span");
+        label.className = "bar-label";
+        label.textContent = (index + 1) + ". " + result.label;
+
+        const percentage = document.createElement("strong");
+        percentage.className = "bar-score";
+        percentage.textContent = score.toFixed(2) + "%";
+
+        head.append(label, percentage);
+
+        const track = document.createElement("div");
+        track.className = "track";
+
+        const fill = document.createElement("div");
+        fill.className = "fill";
+        fill.style.background = colors[index % colors.length];
+
+        track.appendChild(fill);
+        row.append(head, track);
+
+        $("barList").appendChild(row);
+
+        requestAnimationFrame(() => {
+            fill.style.width = score + "%";
+        });
+
+        // Chart column
+        const column = document.createElement("div");
+        column.className = "chart-column";
+
+        const value = document.createElement("div");
+        value.className = "chart-percent";
+        value.textContent = score.toFixed(1) + "%";
+
+        const bar = document.createElement("div");
+        bar.className = "chart-bar";
+        bar.style.height = Math.max(3, score) + "%";
+        bar.style.background = colors[index % colors.length];
+        bar.title = result.label + ": " + score + "%";
+
+        const chartLabel = document.createElement("div");
+        chartLabel.className = "chart-label";
+        chartLabel.textContent = result.label;
+        chartLabel.title = result.label;
+
+        column.append(value, bar, chartLabel);
+        $("chart").appendChild(column);
+    });
+
+    $("scoreNote").textContent =
+        data.note ||
+        "Scores are model outputs and are not calibrated probabilities.";
+}
+
+$("analyze").addEventListener("click", async () => {
+    if (!selectedFile || busy) return;
+
+    busy = true;
+
+    $("analyze").disabled = true;
+    $("analyze").innerHTML =
+        '<span class="spin"></span>Analyzing…';
+
+    $("resultBadge").textContent = "Running model";
+
+    setMessage(
+        "Uploading video and extracting V-JEPA 2 features. Please wait…",
+        "info"
+    );
+
+    try {
+        const form = new FormData();
+
+        form.append(
+            "video",
+            selectedFile,
+            selectedFile.name
+        );
+
+        const response = await fetch("/api/predict", {
+            method: "POST",
+            body: form
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Prediction request failed."
+            );
+        }
+
+        renderResults(data);
+
+        setMessage(
+            "Analysis completed successfully.",
+            "success"
+        );
+
+    } catch (error) {
+        setMessage(
+            error.message +
+            " Make sure the Flask backend is running and the model loaded correctly.",
+            "error"
+        );
+
+        $("resultBadge").textContent = "Analysis failed";
+
+    } finally {
+        busy = false;
+
+        $("analyze").disabled = !selectedFile;
+
+        $("analyze").textContent = "Analyze behavior ↗";
+    }
+});
+
+async function checkStatus() {
+    try {
+        const response = await fetch("/api/status");
+        const status = await response.json();
+
+        if (status.ready) {
+            const deviceName =
+                (status.device || "unknown").toUpperCase();
+
+            $("statusText").textContent =
+                "Model ready · " + deviceName;
+
+            $("statusDot").classList.add("ready");
+            $("summaryDevice").textContent = deviceName;
+
+        } else {
+            $("statusText").textContent = "Model load issue";
+
+            $("statusDot").classList.remove("ready");
+
+            setMessage(
+                "Backend model is not ready: " +
+                (status.error || "unknown error"),
+                "error"
+            );
+        }
+
+    } catch (error) {
+        $("statusText").textContent = "Backend unavailable";
+
+        $("statusDot").classList.remove("ready");
+
+        setMessage(
+            "Could not reach the Python backend. Start app.py from your project folder.",
+            "error"
+        );
+    }
+}
+
+checkStatus();
+</script>
+
+</body>
+</html>
